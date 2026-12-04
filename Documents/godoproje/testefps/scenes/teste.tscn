@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ccunppypaokpw"]
+
+[sub_resource type="Environment" id="Environment_6hstl"]
+
+[node name="Teste" type="Node3D" unique_id=119701276]
+
+[node name="chao" type="CSGBox3D" parent="." unique_id=399899245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=236042076]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=778895613]
+environment = SubResource("Environment_6hstl")
+
+[node name="bloco" type="CSGBox3D" parent="." unique_id=1270579442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2130312120]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, 4)
