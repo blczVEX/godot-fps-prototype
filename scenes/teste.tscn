@@ -4,6 +4,9 @@
 
 [sub_resource type="Environment" id="Environment_6hstl"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kta4m"]
+albedo_color = Color(0.53153044, 0.009908485, 0.27323604, 1)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6hstl"]
 radius = 0.4
 height = 1.8
@@ -23,8 +26,11 @@ environment = SubResource("Environment_6hstl")
 
 [node name="bloco" type="CSGBox3D" parent="." unique_id=1270579442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+use_collision = true
+material = SubResource("StandardMaterial3D_kta4m")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=407661218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("1_kta4m")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1064343989]
