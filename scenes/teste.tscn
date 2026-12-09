@@ -11,6 +11,13 @@ albedo_color = Color(0.53153044, 0.009908485, 0.27323604, 1)
 radius = 0.4
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2gqm3"]
+albedo_color = Color(0.35961172, 0.6050602, 3.85046e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glrdp"]
+material = SubResource("StandardMaterial3D_2gqm3")
+size = Vector3(0.1, 0.1, 0.5)
+
 [node name="Teste" type="Node3D" unique_id=119701276]
 
 [node name="chao" type="CSGBox3D" parent="." unique_id=399899245]
@@ -40,3 +47,43 @@ shape = SubResource("CapsuleShape3D_6hstl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=661977766]
+
+[node name="Arma" type="MeshInstance3D" parent="Player/Head/Camera3D" unique_id=1162242982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.4)
+mesh = SubResource("BoxMesh_glrdp")
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=2112443698]
+target_position = Vector3(0, 0, -100)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1539365209]
+
+[node name="Mira" type="Control" parent="CanvasLayer" unique_id=942273364]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Centro" type="ColorRect" parent="CanvasLayer/Mira" unique_id=1368165790]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Cima" type="ColorRect" parent="CanvasLayer/Mira" unique_id=1161194268]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Baixo" type="ColorRect" parent="CanvasLayer/Mira" unique_id=1186364057]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Esquerda" type="ColorRect" parent="CanvasLayer/Mira" unique_id=2064888095]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Direita" type="ColorRect" parent="CanvasLayer/Mira" unique_id=2107272268]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

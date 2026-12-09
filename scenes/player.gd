@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 @export var speed: float = 7.0
 @export var jump_velocity: float = 5.5
 @export var mouse_sensitivity: float = 0.0025
@@ -22,6 +23,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
+	if event.is_action_pressed("shoot") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		raycast.force_raycast_update()
+		if raycast.is_colliding():
+			var alvo := raycast.get_collider()
+			print("Acertou: ", alvo.name)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
