@@ -91,8 +91,10 @@ func atirar() -> void:
 
 	if raycast.is_colliding():
 		fim = raycast.get_collision_point()
-		var alvo := raycast.get_collider()
-		print("Acertou: ", alvo.name)
+		var alvo_acertado := raycast.get_collider()
+		print("Acertou: ", alvo_acertado.name)
+		if alvo_acertado and alvo_acertado.has_method("receber_hit"):
+			alvo_acertado.receber_hit()
 
 	# 3. Cria o rastro do tiro
 	criar_rastro(inicio, fim)
