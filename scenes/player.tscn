@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgb4ymswfd4dc"]
 
 [ext_resource type="Script" uid="uid://bcargdprn1gpp" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://brvpywn1jneij" path="res://icon.svg" id="2_g2els"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6hstl"]
 radius = 0.4
@@ -46,6 +47,30 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath("Head:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath("NomePlayer:text")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjrip"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(125, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
+size = Vector2(125, 125)
 
 [node name="Player" type="CharacterBody3D" unique_id=1682509530]
 script = ExtResource("1_3vyb7")
@@ -85,7 +110,7 @@ mesh = SubResource("CylinderMesh_r3b7q")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
 pixel_size = 0.002
 billboard = 1
-text = "VEXve"
+text = "vex"
 
 [node name="Mira" type="Control" parent="." unique_id=847029553]
 unique_name_in_owner = true
@@ -146,3 +171,54 @@ replication_config = SubResource("SceneReplicationConfig_3vyb7")
 offset_right = 40.0
 offset_bottom = 23.0
 text = "HP: 100"
+
+[node name="ControlesTouch" type="CanvasLayer" parent="." unique_id=562946272]
+
+[node name="BtnFrente" type="TouchScreenButton" parent="ControlesTouch" unique_id=324025758]
+position = Vector2(132, 403.99997)
+scale = Vector2(0.8, 0.723)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_g2els")
+action = "move_forward"
+
+[node name="BtnTras" type="TouchScreenButton" parent="ControlesTouch" unique_id=1122957893]
+position = Vector2(132, 534)
+scale = Vector2(0.8, 0.76)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_3vyb7")
+action = "move_backward"
+
+[node name="BtnEsquerda" type="TouchScreenButton" parent="ControlesTouch" unique_id=1349012832]
+position = Vector2(13, 458)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_qhqgy")
+action = "move_left"
+
+[node name="BtnDireita" type="TouchScreenButton" parent="ControlesTouch" unique_id=586000517]
+position = Vector2(275, 454)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_fjrip")
+action = "move_right"
+
+[node name="BtnPular" type="TouchScreenButton" parent="ControlesTouch" unique_id=613917567]
+position = Vector2(1027, 372)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_qlg0r")
+action = "jump"
+
+[node name="BtnAtirar" type="TouchScreenButton" parent="ControlesTouch" unique_id=1724475893]
+position = Vector2(724, 462)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_dqkch")
+action = "shoot"
+
+[node name="BtnMirar" type="TouchScreenButton" parent="ControlesTouch" unique_id=1774939010]
+position = Vector2(1043, 154)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_g2els")
+shape = SubResource("RectangleShape2D_tuyoq")
+action = "mirar"

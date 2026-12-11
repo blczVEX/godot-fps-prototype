@@ -16,6 +16,7 @@ func _ready() -> void:
 		material = (material as StandardMaterial3D).duplicate()
 		_cor_original = (material as StandardMaterial3D).albedo_color
 
+@rpc("any_peer", "call_local")
 func receber_hit() -> void:
 	if _tween_hit and _tween_hit.is_valid():
 		_tween_hit.kill()

@@ -21,6 +21,10 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0025
 @export var max_hp: int = 100
 
+# --- Controles touch celular ---
+@onready var controles_touch: CanvasLayer = $ControlesTouch
+var modo_touch: bool = false
+
 # --- Estado de vida e respawn ---
 var hp: int = 100
 var posicao_inicial: Vector3
@@ -48,21 +52,39 @@ func _ready() -> void:
 	label_nome.visible = not sou_eu
 
 	if sou_eu:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		# Teste no PC: deixe `true`. Quando for pro celular, troque para:
+		# modo_touch = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+		modo_touch = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+
+		if controles_touch:
+			controles_touch.visible = modo_touch
+
+		if not modo_touch:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 		# Define o spawn seguro acima do chão (Host na esquerda, Cliente na direita)
 		var offset_x := -2.5 if name == "1" else 2.5
 		global_position = Vector3(offset_x, 2.0, 0.0)
 		posicao_inicial = global_position
 		_atualizar_label_hp()
+		label_nome.text = DadosRede.nome_jogador
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
+
+	var pode_agir := (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED) or modo_touch
+
 	# Rotacao horizontal no corpo (Y) e vertical na cabeca (X) com limite de angulo
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
+
+	if event is InputEventScreenDrag and modo_touch:
+		rotate_y(-event.relative.x * mouse_sensitivity * 1.5)
+		head.rotate_x(-event.relative.y * mouse_sensitivity * 1.5)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 
 	# Alterna entre mouse preso no jogo e cursor livre com ESC
@@ -72,16 +94,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	# Dispara ao pressionar o botao de tiro com o mouse capturado
-	if event.is_action_pressed("shoot") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	# Dispara somente quando a acao "shoot" for acionada (teclado, clique com mouse preso ou BtnAtirar)
+	if event.is_action_pressed("shoot") and pode_agir:
 		atirar()
 
 
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
+
+	var pode_agir := (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED) or modo_touch
+
 	# Verifica se o jogador esta segurando o botao de mirar
-	mirando = Input.is_action_pressed("mirar") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	mirando = Input.is_action_pressed("mirar") and pode_agir
 
 	# Esconde a mira central durante o ADS
 	mira.visible = not mirando
@@ -97,6 +122,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
+
 	# Aplica gravidade quando estiver no ar
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -165,8 +191,6 @@ func morrer_e_respawnar() -> void:
 		global_position = posicao_inicial
 
 
-
-
 func atirar() -> void:
 	# Exibe o flash de tiro na ponta da arma por 0.05s
 	fogo.visible = true
@@ -194,11 +218,16 @@ func atirar() -> void:
 		if alvo_acertado == self:
 			return
 		if alvo_acertado and alvo_acertado.has_method("receber_hit"):
-			alvo_acertado.receber_hit()
+			alvo_acertado.receber_hit.rpc()
 		elif alvo_acertado and alvo_acertado.has_method("receber_dano"):
 			alvo_acertado.receber_dano.rpc(25)
 
 	# Cria o rastro visual do disparo
+	_rpc_criar_rastro.rpc(inicio, fim)
+
+
+@rpc("any_peer", "call_local")
+func _rpc_criar_rastro(inicio: Vector3, fim: Vector3) -> void:
 	criar_rastro(inicio, fim)
 
 
