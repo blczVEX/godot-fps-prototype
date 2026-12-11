@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://cgb4ymswfd4dc"]
+
+[ext_resource type="Script" uid="uid://bcargdprn1gpp" path="res://scenes/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6hstl"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2gqm3"]
+albedo_color = Color(0.35961172, 0.6050602, 3.85046e-07, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glrdp"]
+material = SubResource("StandardMaterial3D_2gqm3")
+size = Vector3(0.1, 0.1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kta4m"]
+size = Vector3(0.12, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3r2dd"]
+shading_mode = 0
+albedo_color = Color(1, 0.47058824, 0.003921569, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp01m"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2gqm3"]
+material = SubResource("StandardMaterial3D_dp01m")
+size = Vector3(0.12, 0.12, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qrgqr"]
+albedo_color = Color(1, 0.0627451, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r3b7q"]
+material = SubResource("StandardMaterial3D_qrgqr")
+top_radius = 0.35
+bottom_radius = 0.4
+height = 1.8
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3vyb7"]
+properties/0/path = NodePath(".:rotation")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=1682509530]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1714404102]
+shape = SubResource("CapsuleShape3D_6hstl")
+
+[node name="Head" type="Node3D" parent="." unique_id=17809085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=614800080]
+
+[node name="Arma" type="MeshInstance3D" parent="Head/Camera3D" unique_id=1344693790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.5)
+mesh = SubResource("BoxMesh_glrdp")
+
+[node name="Ponta" type="Marker3D" parent="Head/Camera3D/Arma" unique_id=1392579562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00096672773, 0.00042057037, -0.2659746)
+
+[node name="Fogo" type="MeshInstance3D" parent="Head/Camera3D/Arma/Ponta" unique_id=610747319]
+visible = false
+mesh = SubResource("BoxMesh_kta4m")
+surface_material_override/0 = SubResource("StandardMaterial3D_3r2dd")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1505961505]
+target_position = Vector3(0, 0, -100)
+
+[node name="nareba" type="MeshInstance3D" parent="Head" unique_id=517456279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+mesh = SubResource("BoxMesh_2gqm3")
+
+[node name="Corpo" type="MeshInstance3D" parent="." unique_id=204636633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CylinderMesh_r3b7q")
+
+[node name="NomePlayer" type="Label3D" parent="." unique_id=1532622606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+pixel_size = 0.002
+billboard = 1
+text = "VEXve"
+
+[node name="Mira" type="Control" parent="." unique_id=847029553]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Centro" type="ColorRect" parent="Mira" unique_id=1788264911]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Cima" type="ColorRect" parent="Mira" unique_id=821398793]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -18.0
+offset_right = 1.0
+offset_bottom = -8.0
+mouse_filter = 2
+
+[node name="Baixo" type="ColorRect" parent="Mira" unique_id=603348659]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 8.0
+offset_right = 1.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="Esquerda" type="ColorRect" parent="Mira" unique_id=1633645048]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -1.0
+offset_right = -8.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="Direita" type="ColorRect" parent="Mira" unique_id=616583260]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 18.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1698098599]
+replication_config = SubResource("SceneReplicationConfig_3vyb7")
+
+[node name="LabelHP" type="Label" parent="." unique_id=319808581]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HP: 100"
